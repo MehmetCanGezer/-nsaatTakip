@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dallas İnşaat | İnşaat Takip</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside>
+        <div class="sidebar-header">
+            <div class="logo-box">D</div>
+            <div class="logo-text">
+                <h2>Dallas İnşaat</h2>
+                <p>İnşaat Takip</p>
+            </div>
+        </div>
+
+        <div class="sidebar-search">
+            <div class="search-container">
+                <i data-lucide="search" style="width: 18px; color: #475569;"></i>
+                <input type="text" id="project-search" placeholder="Projelerde Ara...">
+            </div>
+        </div>
+
+        <div class="nav-list" id="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="0">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            
+            <div class="nav-section-title">PROJELER</div>
+            <div id="project-list-items">
+                <!-- Projects injected by JS -->
+            </div>
+
+            <div style="height: 1px; background: rgba(255,255,255,0.05); margin: 10px 0;"></div>
+            
+            <a href="#" class="nav-item" data-page="3">
+                <i data-lucide="archive"></i> Arşiv / Bitmiş
+            </a>
+            <a href="#" class="nav-item" data-page="2">
+                <i data-lucide="user"></i> Profilim
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">D</div>
+            <div class="user-info">
+                <h4>Dallas İnşaat</h4>
+                <p>Yönetici</p>
+            </div>
+            <button class="btn-circle" style="margin-left: auto;" id="theme-toggle">
+                <i data-lucide="moon" style="width: 16px;"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Dashboard Section -->
+        <div id="page-dashboard" class="content-wrapper page-anim">
+            <header>
+                <div class="header-title">
+                    <h1 id="dash-proje-title">Genel Bakış</h1>
+                    <p id="dash-proje-subtitle">Tüm projelerin finansal durumu ve son aktiviteler.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-circle" id="btn-add-main" style="background: var(--primary); color: white; width: auto; padding: 0 16px; display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="plus"></i> Yeni Proje
+                    </button>
+                </div>
+            </header>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-label">Toplam Gelir</div>
+                    <div class="stat-value text-success" id="tot-income">0,00 ₺</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Toplam Gider</div>
+                    <div class="stat-value text-danger" id="tot-expense">0,00 ₺</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Kar / Zarar</div>
+                    <div class="stat-value" id="tot-profit">0,00 ₺</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Currency Widget -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i data-lucide="currency" style="color: #F59E0B;"></i> Döviz & Altın Kurları
+                        </div>
+                        <button class="btn-circle" id="refresh-kurlar"><i data-lucide="rotate-cw" style="width: 14px;"></i></button>
+                    </div>
+                    <div id="kurlar-container">
+                        <!-- injected by JS -->
+                        <p style="text-align: center; color: var(--text-muted); padding: 20px;">Yükleniyor...</p>
+                    </div>
+                </div>
+
+                <!-- Activities Widget -->
+                <div class="card" style="grid-row: span 2;">
+                    <div class="card-header">
+                        <div class="card-title"><i data-lucide="history"></i> Son Aktiviteler</div>
+                    </div>
+                    <div id="activity-list" style="max-height: 500px; overflow-y: auto;">
+                        <!-- injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Projects Progress Widget -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i data-lucide="hard-hat"></i> Proje Durumları</div>
+                    </div>
+                    <div id="dash-project-progress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Detail Section (Hidden) -->
+        <div id="page-project-detail" class="content-wrapper page-anim hidden">
+            <!-- Project headers and tabs will be injected here -->
+        </div>
+    </main>
+
+    <!-- Modal: Add Project -->
+    <div class="modal-overlay" id="modal-project">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Yeni Proje Oluştur</h2>
+                <button class="btn-icon" onclick="closeModal('modal-project')"><i data-lucide="x"></i></button>
+            </div>
+            <form id="form-project">
+                <div class="form-group">
+                    <label>Proje Adı</label>
+                    <input type="text" id="p-name" required placeholder="Örn: Vadi Panorama">
+                </div>
+                <div class="form-group">
+                    <label>Başlangıç Tarihi</label>
+                    <input type="date" id="p-date">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" onclick="closeModal('modal-project')">Vazgeç</button>
+                    <button type="submit" class="btn btn-primary" style="background: var(--primary); color: white; padding: 10px 20px; border-radius: 10px;">Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

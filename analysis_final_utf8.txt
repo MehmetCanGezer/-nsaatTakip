@@ -1,0 +1,13 @@
+﻿Analyzing insaat_takip...                                       
+
+   info - The imported package 'provider' isn't a dependency of the importing package - lib\main.dart:9:8 - depend_on_referenced_packages
+  error - Target of URI doesn't exist: 'package:provider/provider.dart' - lib\main.dart:9:8 - uri_does_not_exist
+   info - The private field _collapsed could be 'final' - lib\main.dart:1077:8 - prefer_final_fields
+warning - The value of the local variable 'isMobile' isn't used - lib\main.dart:3609:27 - unused_local_variable
+   info - The variable name '_WCard' isn't a lowerCamelCase identifier - lib\main.dart:4108:8 - non_constant_identifier_names
+  error - The named parameter 'proje' is required, but there's no corresponding argument - lib\main.dart:6435:28 - missing_required_argument
+   info - Unnecessary braces in a string interpolation - lib\main.dart:7960:72 - unnecessary_brace_in_string_interps
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\main.dart:7974:29 - deprecated_member_use
+   info - Unnecessary braces in a string interpolation - lib\main.dart:8216:35 - unnecessary_brace_in_string_interps
+   info - Unnecessary 'this.' qualifier - lib\main.dart:8262:23 - unnecessary_this
+
