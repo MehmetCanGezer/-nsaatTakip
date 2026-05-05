@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "375427102392",
+    "project_id": "netmaliyet",
+    "storage_bucket": "netmaliyet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:375427102392:android:bcaee9c36bff3b6815664d",
+        "android_client_info": {
+          "package_name": "com.example.net_maliyet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZ50BgBMapgxH4kQ3PsRtnhKt3EPNJC8M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

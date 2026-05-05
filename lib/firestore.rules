@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+  
+    // Kullanıcıların sadece kendi profillerini yönetebilmesi
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Şantiyeleri (Projects) sadece oluşturan veya 'team' dizisine dahil olanlar okuyabilir/düzenleyebilir.
+    match /projects/{projectId} {
+      allow read: if request.auth != null && (request.auth.uid in resource.data.team || request.auth.uid == resource.data.uID);
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && (request.auth.uid in resource.data.team);
+      allow delete: if request.auth != null && request.auth.token.role == 'patron'; // Sadece patron silebilir
+    }
+
+    // Finansal İşlemler ve Tahsilatlar: Kullanıcı işlemin sahibiyse veya patron ise müdahale edebilir
+    match /transactions/{transactionId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && (resource.data.uID == request.auth.uid || request.auth.token.role == 'patron');
+    }
+    
+    // Geçmiş izlenebilirlik kayıtları
+    match /logs/{logId} {
+      allow read, create: if request.auth != null;
+      allow delete, update: if request.auth != null && request.auth.token.role == 'patron';
+    }
+    
+    // Akıllı görevler (Todo)
+    match /tasks/{taskId} {
+      allow read, write: if request.auth != null && request.auth.uid == resource.data.uID;
+    }
+    
+  }
+}
