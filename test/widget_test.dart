@@ -7,3 +7,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('Placeholder tests', (WidgetTester tester) async {
+    // Net Maliyet UI testleri buraya yazılacak
+  });
+}

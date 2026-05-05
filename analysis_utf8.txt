@@ -1,0 +1,16 @@
+﻿Analyzing insaat_takip...                                       
+
+   info - The private field _collapsed could be 'final' - lib\main.dart:1075:8 - prefer_final_fields
+warning - The value of the local variable 'isMobile' isn't used - lib\main.dart:3607:27 - unused_local_variable
+   info - The variable name '_WCard' isn't a lowerCamelCase identifier - lib\main.dart:4106:8 - non_constant_identifier_names
+  error - Undefined name 'Provider' - lib\main.dart:6627:38 - undefined_identifier
+  error - The name 'ProjeProvider' isn't a type, so it can't be used as a type argument - lib\main.dart:6627:50 - non_type_as_type_argument
+  error - The getter 'proje' isn't defined for the type '_GiderSatiri' - lib\main.dart:6716:36 - undefined_getter
+  error - The argument type 'double?' can't be assigned to the parameter type 'num'.  - lib\main.dart:6720:44 - argument_type_not_assignable
+   info - Unnecessary braces in a string interpolation - lib\main.dart:7959:72 - unnecessary_brace_in_string_interps
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\main.dart:7973:29 - deprecated_member_use
+   info - Unnecessary braces in a string interpolation - lib\main.dart:8215:35 - unnecessary_brace_in_string_interps
+   info - Unnecessary 'this.' qualifier - lib\main.dart:8261:23 - unnecessary_this
+  error - The property 'sozlesmeTutari' can't be unconditionally accessed because the receiver can be 'null' - lib\pdf_service.dart:33:21 - unchecked_use_of_nullable_value
+  error - The property 'sozlesmeTutari' can't be unconditionally accessed because the receiver can be 'null' - lib\pdf_service.dart:107:64 - unchecked_use_of_nullable_value
+

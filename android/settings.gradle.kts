@@ -20,9 +20,12 @@ pluginManagement {
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
     id("com.android.application") version "8.11.1" apply false
+<<<<<<< HEAD
     // START: FlutterFire Configuration
     id("com.google.gms.google-services") version("4.3.15") apply false
     // END: FlutterFire Configuration
+=======
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
     id("org.jetbrains.kotlin.android") version "2.2.20" apply false
 }
 

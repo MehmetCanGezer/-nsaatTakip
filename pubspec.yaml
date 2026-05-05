@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 name: net_maliyet
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
@@ -58,10 +59,32 @@ dependencies:
   firebase_performance: ^0.10.0
   flutter_native_splash: ^2.4.1
   url_launcher: ^6.3.0
+=======
+name: insaat_takip
+description: "Dallas İnşaat Takip"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.0
+  shared_preferences: ^2.3.2
+  pdf: ^3.10.10
+  printing: ^5.11.1
+  path_provider: ^2.1.2
+  intl: ^0.19.0
+  google_fonts: ^8.0.2
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+<<<<<<< HEAD
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -124,3 +147,9 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+=======
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e

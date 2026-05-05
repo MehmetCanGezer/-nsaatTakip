@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import 'auth_service.dart';
 import 'project_service.dart';
-import 'main.dart'; // CurrencyFormatter için eklendi
 
 class GiderEkleView extends StatefulWidget {
   const GiderEkleView({super.key});
@@ -205,7 +204,7 @@ class _GiderEkleViewState extends State<GiderEkleView> {
                       if (currentUser != null)
                         StreamBuilder<QuerySnapshot>(
                           stream: FirebaseFirestore.instance
-                              .collection('projects')
+                              .collection('constructions')
                               .snapshots(),
                           builder: (context, snapshot) {
                             if (!snapshot.hasData) return const SizedBox();
@@ -299,7 +298,7 @@ class _GiderEkleViewState extends State<GiderEkleView> {
                         controller: _amountCtrl,
                         keyboardType: TextInputType.number,
                         inputFormatters: [
-                          CurrencyFormatter(),
+                          _CurrencyFormatter(),
                         ], // Binlik ayırıcı
                         validator: (value) {
                           if (value == null || value.trim().isEmpty)
@@ -547,6 +546,29 @@ class _GiderEkleViewState extends State<GiderEkleView> {
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(color: Colors.redAccent),
       ),
+    );
+  }
+}
+
+class _CurrencyFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    if (newValue.text.isEmpty) return newValue;
+    final intValue = int.tryParse(
+      newValue.text.replaceAll(RegExp(r'[^0-9]'), ''),
+    );
+    if (intValue == null) return oldValue;
+    final text = NumberFormat.currency(
+      locale: 'tr_TR',
+      symbol: '',
+      decimalDigits: 0,
+    ).format(intValue).trim();
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
     );
   }
 }

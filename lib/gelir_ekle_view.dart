@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:intl/intl.dart';
 import 'app_models.dart';
 import 'auth_service.dart';
 import 'project_service.dart';
 import 'firestore_service.dart';
-import 'main.dart';
 
 class GelirEkleView extends StatefulWidget {
   const GelirEkleView({super.key});
@@ -53,8 +53,9 @@ class _GelirEkleViewState extends State<GelirEkleView> {
       body: StreamBuilder<List<ProjectModel>>(
         stream: FirestoreService().streamProjects(uid, role),
         builder: (context, snapshot) {
-          if (!snapshot.hasData)
+          if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
+          }
 
           final projects = snapshot.data!;
           if (_selectedProjectId == null && projects.isNotEmpty) {
@@ -132,7 +133,7 @@ class _GelirEkleViewState extends State<GelirEkleView> {
                         ),
                       ),
                       value: _isInstallment,
-                      activeColor: const Color(0xFF1E3A8A),
+                      activeThumbColor: const Color(0xFF1E3A8A),
                       onChanged: (val) => setState(() => _isInstallment = val),
                     ),
                   ),
@@ -196,10 +197,10 @@ class _GelirEkleViewState extends State<GelirEkleView> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF10B981).withOpacity(0.05),
+                    color: const Color(0xFF10B981).withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: const Color(0xFF10B981).withOpacity(0.1),
+                      color: const Color(0xFF10B981).withValues(alpha: 0.1),
                     ),
                   ),
                   child: Row(
@@ -266,7 +267,7 @@ class _GelirEkleViewState extends State<GelirEkleView> {
     return TextFormField(
       controller: controller,
       keyboardType: isNumber ? TextInputType.number : TextInputType.text,
-      inputFormatters: useFormatter ? [CurrencyFormatter()] : [],
+      inputFormatters: useFormatter ? [_CurrencyFormatter()] : [],
       onChanged: onChanged,
       decoration: InputDecoration(
         labelText: label,
@@ -276,13 +277,13 @@ class _GelirEkleViewState extends State<GelirEkleView> {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
-            color: Theme.of(context).dividerColor.withOpacity(0.1),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
-            color: Theme.of(context).dividerColor.withOpacity(0.1),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
           ),
         ),
       ),
@@ -306,25 +307,26 @@ class _GelirEkleViewState extends State<GelirEkleView> {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
-            color: Theme.of(context).dividerColor.withOpacity(0.1),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
-            color: Theme.of(context).dividerColor.withOpacity(0.1),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
           ),
         ),
       ),
-      value: value,
+      initialValue: value,
       items: items,
       onChanged: onChanged,
     );
   }
 
   Future<void> _saveGelir() async {
-    if (!_formKey.currentState!.validate() || _selectedProjectId == null)
+    if (!_formKey.currentState!.validate() || _selectedProjectId == null) {
       return;
+    }
     setState(() => _isLoading = true);
 
     try {
@@ -385,15 +387,47 @@ class _GelirEkleViewState extends State<GelirEkleView> {
       );
 
       if (mounted) {
-        showSuccessAnimation(context, const Color(0xFF10B981));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("İşlem Başarılı"),
+            backgroundColor: Color(0xFF10B981),
+          ),
+        );
         Navigator.pop(context);
       }
     } catch (e) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Hata: $e")));
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Hata: $e")));
+      }
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
+  }
+}
+
+class _CurrencyFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    if (newValue.text.isEmpty) return newValue;
+    final intValue = int.tryParse(
+      newValue.text.replaceAll(RegExp(r'[^0-9]'), ''),
+    );
+    if (intValue == null) return oldValue;
+    final text = NumberFormat.currency(
+      locale: 'tr_TR',
+      symbol: '',
+      decimalDigits: 0,
+    ).format(intValue).trim();
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
   }
 }

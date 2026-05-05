@@ -17,6 +17,7 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(":app")
+<<<<<<< HEAD
 
     project.extensions.extraProperties.set("kotlin.jvm.target.validation.mode", "warning")
 
@@ -42,6 +43,8 @@ subprojects {
             }
         }
     }
+=======
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
 }
 
 tasks.register<Delete>("clean") {

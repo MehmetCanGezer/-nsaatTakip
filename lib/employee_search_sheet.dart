@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import 'auth_service.dart';
 import 'app_models.dart';
 import 'project_service.dart';
-import 'main.dart'; // for showSuccessAnimation
 
 class EmployeeSearchSheet extends StatefulWidget {
   final String projectId;
@@ -79,7 +78,12 @@ class _EmployeeSearchSheetState extends State<EmployeeSearchSheet> {
 
       if (!mounted) return;
       Navigator.pop(context, true); // Başarı durumunu sayfaya geri bildir
-      await showSuccessAnimation(context, const Color(0xFF39FF14));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("İşlem Başarılı"),
+          backgroundColor: Color(0xFF39FF14),
+        ),
+      );
     } catch (e) {
       debugPrint("Kullanıcı eklenirken hata: $e");
       if (!mounted) return;

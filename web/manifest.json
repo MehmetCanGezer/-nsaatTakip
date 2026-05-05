@@ -1,6 +1,11 @@
 {
+<<<<<<< HEAD
     "name": "net_maliyet",
     "short_name": "net_maliyet",
+=======
+    "name": "insaat_takip",
+    "short_name": "insaat_takip",
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

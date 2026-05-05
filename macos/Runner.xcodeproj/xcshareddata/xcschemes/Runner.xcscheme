@@ -15,7 +15,11 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "33CC10EC2044A3C60003C045"
+<<<<<<< HEAD
                BuildableName = "net_maliyet.app"
+=======
+               BuildableName = "insaat_takip.app"
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
                BlueprintName = "Runner"
                ReferencedContainer = "container:Runner.xcodeproj">
             </BuildableReference>
@@ -31,7 +35,11 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "33CC10EC2044A3C60003C045"
+<<<<<<< HEAD
             BuildableName = "net_maliyet.app"
+=======
+            BuildableName = "insaat_takip.app"
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
             BlueprintName = "Runner"
             ReferencedContainer = "container:Runner.xcodeproj">
          </BuildableReference>
@@ -66,7 +74,11 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "33CC10EC2044A3C60003C045"
+<<<<<<< HEAD
             BuildableName = "net_maliyet.app"
+=======
+            BuildableName = "insaat_takip.app"
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
             BlueprintName = "Runner"
             ReferencedContainer = "container:Runner.xcodeproj">
          </BuildableReference>
@@ -83,7 +95,11 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "33CC10EC2044A3C60003C045"
+<<<<<<< HEAD
             BuildableName = "net_maliyet.app"
+=======
+            BuildableName = "insaat_takip.app"
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
             BlueprintName = "Runner"
             ReferencedContainer = "container:Runner.xcodeproj">
          </BuildableReference>

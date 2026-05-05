@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+<<<<<<< HEAD
   cloud_firestore
   firebase_auth
   firebase_core
@@ -10,6 +11,9 @@ list(APPEND FLUTTER_PLUGIN_LIST
   permission_handler_windows
   printing
   url_launcher_windows
+=======
+  printing
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

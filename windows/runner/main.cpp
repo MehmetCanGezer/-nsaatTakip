@@ -27,7 +27,11 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
+<<<<<<< HEAD
   if (!window.Create(L"net_maliyet", origin, size)) {
+=======
+  if (!window.Create(Utf16FromUtf8("İnşaat Takip Uygulaması"), origin, size)) {
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

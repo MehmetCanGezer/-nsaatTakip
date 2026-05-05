@@ -90,12 +90,21 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
+<<<<<<< HEAD
             VALUE "FileDescription", "net_maliyet" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "net_maliyet" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
             VALUE "OriginalFilename", "net_maliyet.exe" "\0"
             VALUE "ProductName", "net_maliyet" "\0"
+=======
+            VALUE "FileDescription", "insaat_takip" "\0"
+            VALUE "FileVersion", VERSION_AS_STRING "\0"
+            VALUE "InternalName", "insaat_takip" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
+            VALUE "OriginalFilename", "insaat_takip.exe" "\0"
+            VALUE "ProductName", "insaat_takip" "\0"
+>>>>>>> fcc10c9891c0739bba374397f57d33b07bede99e
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

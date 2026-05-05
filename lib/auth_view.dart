@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:local_auth/local_auth.dart';
 import 'auth_service.dart';
-import 'main.dart'; // showSuccessAnimation için
+import 'ui_utils.dart'; // showSuccessAnimation için
 import 'privacy_policy_screen.dart';
 
 class AuthView extends StatefulWidget {
@@ -170,8 +170,8 @@ Widget buildCustomTextField(
       suffixIcon: suffixIcon,
       filled: true,
       fillColor: isDark
-          ? Colors.white.withOpacity(0.05)
-          : Colors.black.withOpacity(0.03),
+          ? Colors.white.withValues(alpha: 0.05)
+          : Colors.black.withValues(alpha: 0.03),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(color: isDark ? Colors.white12 : Colors.black12),
@@ -230,8 +230,10 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       HapticFeedback.mediumImpact();
       await showSuccessAnimation(context, Theme.of(context).primaryColor);
+      if (!mounted) return;
       await _checkBiometricPrompt(context, auth);
     } catch (e) {
+      if (!mounted) return;
       HapticFeedback.heavyImpact();
       String errorMessage = e.toString().replaceAll("Exception: ", "");
       ScaffoldMessenger.of(context).showSnackBar(
@@ -264,6 +266,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       HapticFeedback.mediumImpact();
       await showSuccessAnimation(context, Theme.of(context).primaryColor);
+      if (!mounted) return;
 
       if (auth.isWithinTrial && auth.userRole == 'patron') {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -283,6 +286,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
       await _checkBiometricPrompt(context, auth);
     } catch (e) {
+      if (!mounted) return;
       HapticFeedback.heavyImpact();
       String errorMessage = e.toString().replaceAll("Exception: ", "");
       ScaffoldMessenger.of(context).showSnackBar(
@@ -303,7 +307,10 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Widget _buildSocialButton({required Widget iconWidget, required VoidCallback onTap}) {
+  Widget _buildSocialButton({
+    required Widget iconWidget,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
       onTap: _isLoading ? null : onTap,
       borderRadius: BorderRadius.circular(30),
@@ -372,10 +379,12 @@ class _LoginScreenState extends State<LoginScreen> {
             icon: Icons.email_outlined,
             keyboardType: TextInputType.emailAddress,
             validator: (val) {
-              if (val == null || val.trim().isEmpty)
+              if (val == null || val.trim().isEmpty) {
                 return "E-posta boş bırakılamaz";
-              if (!isValidEmail(val.trim()))
+              }
+              if (!isValidEmail(val.trim())) {
                 return "Geçerli bir e-posta giriniz";
+              }
               return null;
             },
           ),
@@ -464,15 +473,25 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
           ),
           const SizedBox(height: 24),
-          
+
           Row(
             children: [
-              Expanded(child: Divider(color: isDark ? Colors.white24 : Colors.black12)),
+              Expanded(
+                child: Divider(color: isDark ? Colors.white24 : Colors.black12),
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Text("Veya şununla devam et", style: TextStyle(color: isDark ? Colors.white54 : Colors.black54, fontSize: 13)),
+                child: Text(
+                  "Veya şununla devam et",
+                  style: TextStyle(
+                    color: isDark ? Colors.white54 : Colors.black54,
+                    fontSize: 13,
+                  ),
+                ),
               ),
-              Expanded(child: Divider(color: isDark ? Colors.white24 : Colors.black12)),
+              Expanded(
+                child: Divider(color: isDark ? Colors.white24 : Colors.black12),
+              ),
             ],
           ),
           const SizedBox(height: 24),
@@ -480,12 +499,23 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _buildSocialButton(
-                iconWidget: const Text("G", style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 28)),
+                iconWidget: const Text(
+                  "G",
+                  style: TextStyle(
+                    color: Colors.blue,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 28,
+                  ),
+                ),
                 onTap: () => _submitSocial(true),
               ),
               const SizedBox(width: 24),
               _buildSocialButton(
-                iconWidget: const Icon(Icons.apple, color: Colors.black, size: 36),
+                iconWidget: const Icon(
+                  Icons.apple,
+                  color: Colors.black,
+                  size: 36,
+                ),
                 onTap: () => _submitSocial(false),
               ),
             ],
@@ -497,7 +527,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Text(
               "Hesabınız yok mu? Kayıt Olun",
               style: TextStyle(
-                color: textColor.withOpacity(0.8),
+                color: textColor.withValues(alpha: 0.8),
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
@@ -578,6 +608,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (!mounted) return;
       HapticFeedback.mediumImpact();
       await showSuccessAnimation(context, Theme.of(context).primaryColor);
+      if (!mounted) return;
 
       if (_selectedRole == 'patron') {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -597,6 +628,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       await _checkBiometricPrompt(context, auth);
     } catch (e) {
+      if (!mounted) return;
       HapticFeedback.heavyImpact();
       String errorMessage = e.toString().replaceAll("Exception: ", "");
       ScaffoldMessenger.of(context).showSnackBar(
@@ -629,6 +661,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (!mounted) return;
       HapticFeedback.mediumImpact();
       await showSuccessAnimation(context, Theme.of(context).primaryColor);
+      if (!mounted) return;
 
       if (auth.isWithinTrial && auth.userRole == 'patron') {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -648,6 +681,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       await _checkBiometricPrompt(context, auth);
     } catch (e) {
+      if (!mounted) return;
       HapticFeedback.heavyImpact();
       String errorMessage = e.toString().replaceAll("Exception: ", "");
       ScaffoldMessenger.of(context).showSnackBar(
@@ -668,7 +702,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
   }
 
-  Widget _buildSocialButton({required Widget iconWidget, required VoidCallback onTap}) {
+  Widget _buildSocialButton({
+    required Widget iconWidget,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
       onTap: _isLoading ? null : onTap,
       borderRadius: BorderRadius.circular(30),
@@ -748,10 +785,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
             icon: Icons.email_outlined,
             keyboardType: TextInputType.emailAddress,
             validator: (val) {
-              if (val == null || val.trim().isEmpty)
+              if (val == null || val.trim().isEmpty) {
                 return "E-posta boş bırakılamaz";
-              if (!isValidEmail(val.trim()))
+              }
+              if (!isValidEmail(val.trim())) {
                 return "Geçerli bir e-posta giriniz";
+              }
               return null;
             },
           ),
@@ -797,16 +836,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
             ),
             validator: (val) {
-              if (val == null || val.isEmpty)
+              if (val == null || val.isEmpty) {
                 return "Şifre tekrarı boş bırakılamaz";
-              if (val != _passCtrl.text) return "Şifreler eşleşmiyor";
+              }
+              if (val != _passCtrl.text) {
+                return "Şifreler eşleşmiyor";
+              }
               return null;
             },
           ),
           const SizedBox(height: 16),
 
           DropdownButtonFormField<String>(
-            value: _selectedRole,
+            initialValue: _selectedRole,
             dropdownColor: isDark ? const Color(0xFF1E293B) : Colors.white,
             style: TextStyle(color: textColor, fontSize: 15),
             decoration: InputDecoration(
@@ -820,8 +862,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               filled: true,
               fillColor: isDark
-                  ? Colors.white.withOpacity(0.05)
-                  : Colors.black.withOpacity(0.03),
+                  ? Colors.white.withValues(alpha: 0.05)
+                  : Colors.black.withValues(alpha: 0.03),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide(
@@ -932,15 +974,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
           ),
           const SizedBox(height: 24),
-          
+
           Row(
             children: [
-              Expanded(child: Divider(color: isDark ? Colors.white24 : Colors.black12)),
+              Expanded(
+                child: Divider(color: isDark ? Colors.white24 : Colors.black12),
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Text("Veya şununla devam et", style: TextStyle(color: isDark ? Colors.white54 : Colors.black54, fontSize: 13)),
+                child: Text(
+                  "Veya şununla devam et",
+                  style: TextStyle(
+                    color: isDark ? Colors.white54 : Colors.black54,
+                    fontSize: 13,
+                  ),
+                ),
               ),
-              Expanded(child: Divider(color: isDark ? Colors.white24 : Colors.black12)),
+              Expanded(
+                child: Divider(color: isDark ? Colors.white24 : Colors.black12),
+              ),
             ],
           ),
           const SizedBox(height: 24),
@@ -948,12 +1000,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _buildSocialButton(
-                iconWidget: const Text("G", style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 28)),
+                iconWidget: const Text(
+                  "G",
+                  style: TextStyle(
+                    color: Colors.blue,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 28,
+                  ),
+                ),
                 onTap: () => _submitSocial(true),
               ),
               const SizedBox(width: 24),
               _buildSocialButton(
-                iconWidget: const Icon(Icons.apple, color: Colors.black, size: 36),
+                iconWidget: const Icon(
+                  Icons.apple,
+                  color: Colors.black,
+                  size: 36,
+                ),
                 onTap: () => _submitSocial(false),
               ),
             ],
@@ -965,7 +1028,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Text(
               "Zaten hesabınız var mı? Giriş yapın",
               style: TextStyle(
-                color: textColor.withOpacity(0.8),
+                color: textColor.withValues(alpha: 0.8),
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
